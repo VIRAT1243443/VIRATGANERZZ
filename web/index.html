@@ -1,0 +1,521 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XtreamVirat</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      cursor:none;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:url('https://images.unsplash.com/photo-1632507127781-5d6f8f4e9b90?q=80&w=2070&auto=format&fit=crop') center/cover fixed;
+      min-height:100vh;
+      overflow-x:hidden;
+      color:white;
+      position:relative;
+    }
+
+    body::before{
+      content:'';
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      backdrop-filter:blur(3px);
+      z-index:-1;
+    }
+
+    .cursor{
+      width:28px;
+      height:28px;
+      position:fixed;
+      border:2px solid #00e1ff;
+      transform:translate(-50%,-50%);
+      pointer-events:none;
+      z-index:9999;
+      border-radius:6px;
+      box-shadow:0 0 20px #00e1ff;
+    }
+
+    .cursor::before,
+    .cursor::after{
+      content:'';
+      position:absolute;
+      background:#00e1ff;
+    }
+
+    .cursor::before{
+      width:2px;
+      height:20px;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+    }
+
+    .cursor::after{
+      width:20px;
+      height:2px;
+      left:50%;
+      top:50%;
+      transform:translate(-50%,-50%);
+    }
+
+    nav{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      z-index:999;
+    }
+
+    .nav-box{
+      display:flex;
+      gap:18px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(14px);
+      padding:16px 30px;
+      border-radius:20px;
+      box-shadow:0 0 25px rgba(0,0,0,0.5);
+    }
+
+    .nav-box a{
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      position:relative;
+    }
+
+    .nav-box a:hover{
+      color:#00e1ff;
+      transform:translateY(-3px);
+      text-shadow:0 0 15px #00e1ff;
+    }
+
+    section{
+      min-height:100vh;
+      padding:140px 7%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .glass{
+      width:100%;
+      max-width:1300px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(16px);
+      border-radius:30px;
+      padding:45px;
+      box-shadow:0 0 40px rgba(0,0,0,0.45);
+      animation:fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .home-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+      align-items:center;
+    }
+
+    .title{
+      font-family:'Press Start 2P', cursive;
+      font-size:52px;
+      line-height:1.4;
+      color:white;
+      text-shadow:0 0 20px #00e1ff;
+      margin-bottom:30px;
+    }
+
+    .info-card{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:22px;
+      padding:25px;
+      margin-top:20px;
+      transition:0.4s;
+    }
+
+    .info-card:hover{
+      transform:translateY(-6px) scale(1.02);
+      box-shadow:0 0 25px rgba(0,225,255,0.3);
+    }
+
+    .info-card h2{
+      margin-bottom:18px;
+      color:#00e1ff;
+    }
+
+    .info-card p{
+      line-height:2;
+      font-size:18px;
+    }
+
+    .minecraft-model{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .minecraft-model img{
+      width:360px;
+      animation:punch 1.3s infinite ease-in-out;
+      filter:drop-shadow(0 0 30px rgba(0,225,255,0.6));
+    }
+
+    @keyframes punch{
+      0%{transform:translateY(0px) rotate(0deg);}
+      25%{transform:translateY(-15px) rotate(-2deg);}
+      50%{transform:translateY(0px) rotate(3deg) scale(1.03);}
+      75%{transform:translateY(-10px) rotate(-2deg);}
+      100%{transform:translateY(0px) rotate(0deg);}
+    }
+
+    .media-icons{
+      display:flex;
+      gap:18px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+
+    .media-icons{
+      display:flex;
+      gap:18px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+
+    .server-icon{
+      width:110px;
+      height:110px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.15);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      font-size:38px;
+      transition:0.35s;
+      box-shadow:0 0 20px rgba(0,0,0,0.25);
+    }
+
+    .server-icon span{
+      font-size:15px;
+      font-weight:600;
+      color:white;
+    }
+
+    .server-icon:hover{
+      transform:translateY(-8px) scale(1.06);
+      box-shadow:0 0 25px rgba(0,225,255,0.45);
+      border-color:#00e1ff;
+    }
+
+    .asset-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .asset-card{
+      background:rgba(255,255,255,0.06);
+      border-radius:22px;
+      padding:30px;
+      border:1px solid rgba(255,255,255,0.12);
+      transition:0.4s;
+    }
+
+    .asset-card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 25px rgba(0,225,255,0.35);
+    }
+
+    .asset-card h2{
+      color:#00e1ff;
+      margin-bottom:20px;
+    }
+
+    .asset-card a{
+      display:inline-block;
+      margin-top:18px;
+      text-decoration:none;
+      background:#00e1ff;
+      color:black;
+      padding:14px 22px;
+      border-radius:14px;
+      font-weight:700;
+      transition:0.3s;
+    }
+
+    .asset-card a:hover{
+      transform:scale(1.08);
+      box-shadow:0 0 20px #00e1ff;
+    }
+
+    .facts-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .fact-box{
+      background:rgba(255,255,255,0.06);
+      border-radius:20px;
+      padding:25px;
+      border:1px solid rgba(255,255,255,0.1);
+      transition:0.35s;
+    }
+
+    .fact-box:hover{
+      transform:translateY(-8px) rotate(1deg);
+      box-shadow:0 0 25px rgba(0,225,255,0.3);
+    }
+
+    .fact-box h3{
+      color:#00e1ff;
+      margin-bottom:15px;
+    }
+
+    .section-title{
+      font-family:'Press Start 2P', cursive;
+      font-size:34px;
+      margin-bottom:30px;
+      text-shadow:0 0 15px #00e1ff;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      font-size:15px;
+      color:#ccc;
+    }
+
+    @media(max-width:900px){
+      .home-layout{
+        grid-template-columns:1fr;
+      }
+
+      .title{
+        font-size:30px;
+      }
+
+      .minecraft-model img{
+        width:250px;
+      }
+
+      .glass{
+        padding:25px;
+      }
+
+      .nav-box{
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor"></div>
+
+<nav>
+  <div class="nav-box">
+    <a href="#home">HOME</a>
+    <a href="#assets">ASSETS</a>
+    <a href="#facts">FACTS</a>
+  </div>
+</nav>
+
+<section id="home">
+  <div class="glass home-layout">
+
+    <div>
+      <h1 class="title">XTREAM<br>VIRAT</h1>
+
+      <div class="info-card">
+        <h2>ABOUT ME</h2>
+        <p>
+          👑 Name : Virat Madaan<br>
+          🎂 Age : 14 Years<br>
+          🎮 Minecraft Media & Creator<br>
+          🌟 Media In FireMC & Alwto Minecraft
+        </p>
+
+        <div class="media-icons">
+          <div class="server-icon">🔥<span>FireMC</span></div>
+          <div class="server-icon">⚡<span>Alwto</span></div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h2>CONTACTS</h2>
+        <p>
+          💬 Discord : @virat_gaming1243<br>
+          ▶ YouTube : Virat1243<br>
+          ⚡ YouTube : XtreamVirat
+        </p>
+      </div>
+    </div>
+
+    <div class="minecraft-model">
+      <img src="Screenshot 2026-05-07 125659.png" alt="Minecraft Skin">
+    </div>
+
+  </div>
+</section>
+
+<section id="assets">
+  <div class="glass">
+
+    <h1 class="section-title">MY ASSETS PACK</h1>
+
+    <div class="asset-grid">
+
+      <div class="asset-card">
+        <h2>Assets Pack 01</h2>
+        <p>
+          Download my Minecraft media assets, overlays, packs and cool creator files.
+        </p>
+
+        <a href="https://drive.google.com/drive/folders/1WThOjJi3gUIMaukGYnp38WpHzIJx-cx2" target="_blank">
+          OPEN DRIVE
+        </a>
+      </div>
+
+      <div class="asset-card">
+        <h2>Assets Pack 02</h2>
+        <p>
+          More creator resources, thumbnails, effects, packs and Minecraft stuff.
+        </p>
+
+        <a href="https://drive.google.com/drive/u/0/mobile/folders/1xmn8FA0zC1ND8WcNxreLqDgOCdfPswYP?usp=sharing" target="_blank">
+          OPEN DRIVE
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section id="facts">
+  <div class="glass">
+
+    <h1 class="section-title">RANDOM MINECRAFT FACTS</h1>
+
+    <div class="facts-grid">
+
+      <div class="fact-box">
+        <h3>💎 Rare Fact</h3>
+        <p>
+          Minecraft was first created in just 6 days before the alpha version released.
+        </p>
+      </div>
+
+      <div class="fact-box">
+        <h3>🐷 Pig Origin</h3>
+        <p>
+          Creepers were actually created because of a coding mistake while making pigs.
+        </p>
+      </div>
+
+      <div class="fact-box">
+        <h3>🌍 Infinite Feeling</h3>
+        <p>
+          Minecraft worlds are so massive that walking to the end could take real-life months.
+        </p>
+      </div>
+
+      <div class="fact-box">
+        <h3>👁 Endermen</h3>
+        <p>
+          Endermen sounds are actually distorted human voices played backwards.
+        </p>
+      </div>
+
+      <div class="fact-box">
+        <h3>⛏ Diamond Ore</h3>
+        <p>
+          Diamond ore generates more commonly around Y-level -59 in newer versions.
+        </p>
+      </div>
+
+      <div class="fact-box">
+        <h3>🔥 Nether</h3>
+        <p>
+          One block traveled in the Nether equals 8 blocks in the Overworld.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © XtreamVirat • Minecraft Creator Website
+</footer>
+
+<script>
+  const cursor = document.querySelector('.cursor');
+
+  document.addEventListener('mousemove', (e)=>{
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+
+  const cards = document.querySelectorAll('.info-card, .asset-card, .fact-box');
+
+  cards.forEach(card=>{
+    card.addEventListener('mousemove',(e)=>{
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(0,225,255,0.18), rgba(255,255,255,0.05))`;
+    });
+
+    card.addEventListener('mouseleave',()=>{
+      card.style.background = 'rgba(255,255,255,0.06)';
+    });
+  });
+</script>
+
+</body>
+</html>
